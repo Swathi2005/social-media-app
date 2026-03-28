@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vibe — Social Feed</title>
+  <link rel="stylesheet" href="style2.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <span class="logo-mark">V</span>
+      <span class="logo-text">ibe</span>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item active" data-tab="feed" onclick="switchTab('feed')">
+        <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+      </a>
+      <a class="nav-item" data-tab="explore" onclick="switchTab('explore')">
+        <span class="nav-icon">🔍</span><span class="nav-label">Explore</span>
+      </a>
+      <a class="nav-item" data-tab="notifications" onclick="switchTab('notifications')">
+        <span class="nav-icon">🔔</span><span class="nav-label">Alerts</span>
+        <span class="badge" id="notifBadge">3</span>
+      </a>
+      <a class="nav-item" data-tab="bookmarks" onclick="switchTab('bookmarks')">
+        <span class="nav-icon">🔖</span><span class="nav-label">Saved</span>
+      </a>
+      <a class="nav-item" data-tab="profile" onclick="switchTab('profile')">
+        <span class="nav-icon">👤</span><span class="nav-label">Profile</span>
+      </a>
+    </nav>
+
+    <button class="post-btn" onclick="openModal()">+ New Post</button>
+
+    <div class="sidebar-user">
+      <div class="avatar" style="background:linear-gradient(135deg,#f97316,#ec4899)">YO</div>
+      <div class="user-info">
+        <div class="user-name">You</div>
+        <div class="user-handle">@yourhandle</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Mobile header -->
+    <header class="mobile-header">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="mobile-logo">V<span>ibe</span></div>
+      <button class="post-btn-sm" onclick="openModal()">+</button>
+    </header>
+
+    <!-- Feed tab -->
+    <div class="tab-panel active" id="tab-feed">
+      <div class="feed-header">
+        <h1 class="feed-title">For You</h1>
+        <div class="feed-tabs">
+          <button class="feed-tab active" onclick="setFeedTab(this,'foryou')">For You</button>
+          <button class="feed-tab" onclick="setFeedTab(this,'following')">Following</button>
+          <button class="feed-tab" onclick="setFeedTab(this,'trending')">Trending</button>
+        </div>
+      </div>
+
+      <!-- Compose box -->
+      <div class="compose-box">
+        <div class="avatar" style="background:linear-gradient(135deg,#f97316,#ec4899)">YO</div>
+        <div class="compose-right">
+          <textarea class="compose-input" id="composeInput" placeholder="What's on your mind?" rows="1"
+            oninput="autoResize(this)"></textarea>
+          <div class="compose-actions">
+            <div class="compose-media">
+              <button class="media-btn" title="Image">🖼️</button>
+              <button class="media-btn" title="Emoji">😊</button>
+              <button class="media-btn" title="Location">📍</button>
+            </div>
+            <button class="submit-btn" onclick="submitPost()">Post</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stories -->
+      <div class="stories-row" id="storiesRow"></div>
+
+      <!-- Posts feed -->
+      <div class="posts-feed" id="postsFeed"></div>
+    </div>
+
+    <!-- Explore tab -->
+    <div class="tab-panel" id="tab-explore">
+      <div class="feed-header"><h1 class="feed-title">Explore</h1></div>
+      <div class="search-bar-wrap">
+        <input type="text" class="explore-search" placeholder="Search people, topics, posts..." oninput="handleSearch(this.value)"/>
+      </div>
+      <div class="trending-tags" id="trendingTags"></div>
+      <div class="explore-grid" id="exploreGrid"></div>
+    </div>
+
+    <!-- Notifications tab -->
+    <div class="tab-panel" id="tab-notifications">
+      <div class="feed-header"><h1 class="feed-title">Notifications</h1></div>
+      <div class="notif-list" id="notifList"></div>
+    </div>
+
+    <!-- Bookmarks tab -->
+    <div class="tab-panel" id="tab-bookmarks">
+      <div class="feed-header"><h1 class="feed-title">Saved Posts</h1></div>
+      <div class="posts-feed" id="bookmarksFeed"></div>
+    </div>
+
+    <!-- Profile tab -->
+    <div class="tab-panel" id="tab-profile">
+      <div class="profile-banner"></div>
+      <div class="profile-info">
+        <div class="profile-avatar" style="background:linear-gradient(135deg,#f97316,#ec4899)">YO</div>
+        <div class="profile-details">
+          <div class="profile-name">Your Name</div>
+          <div class="profile-handle">@yourhandle</div>
+          <div class="profile-bio">Full Stack Developer 🚀 · Building cool things · Open to work</div>
+          <div class="profile-stats">
+            <div class="p-stat"><span class="p-stat-val" id="postCount">0</span><span class="p-stat-lbl">Posts</span></div>
+            <div class="p-stat"><span class="p-stat-val">248</span><span class="p-stat-lbl">Following</span></div>
+            <div class="p-stat"><span class="p-stat-val">1.2k</span><span class="p-stat-lbl">Followers</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="posts-feed" id="profileFeed"></div>
+    </div>
+
+  </main>
+
+  <!-- Right Sidebar -->
+  <aside class="right-sidebar">
+    <div class="widget">
+      <div class="widget-title">Trending Now</div>
+      <div id="trendingWidget"></div>
+    </div>
+    <div class="widget">
+      <div class="widget-title">Who to Follow</div>
+      <div id="followWidget"></div>
+    </div>
+  </aside>
+
+  <!-- New Post Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Create Post</span>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="compose-box" style="border:none;padding:0">
+          <div class="avatar" style="background:linear-gradient(135deg,#f97316,#ec4899)">YO</div>
+          <div class="compose-right">
+            <textarea class="compose-input" id="modalInput" placeholder="What's on your mind?" rows="4"></textarea>
+            <div class="emoji-bar">😀 😂 ❤️ 🔥 👏 🎉 🚀 💯 😍 🙌</div>
+          </div>
+        </div>
+        <div class="modal-media-preview" id="mediaPreview"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="compose-media">
+          <button class="media-btn">🖼️</button>
+          <button class="media-btn">📹</button>
+          <button class="media-btn" onclick="addPoll()">📊 Poll</button>
+        </div>
+        <button class="submit-btn" onclick="submitModalPost()">Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Bottom nav mobile -->
+  <nav class="bottom-nav">
+    <button class="bn-item active" onclick="switchTab('feed')">🏠</button>
+    <button class="bn-item" onclick="switchTab('explore')">🔍</button>
+    <button class="bn-item" onclick="openModal()">➕</button>
+    <button class="bn-item" onclick="switchTab('notifications')">🔔</button>
+    <button class="bn-item" onclick="switchTab('profile')">👤</button>
+  </nav>
+
+  <script src="app2.js"></script>
+</body>
+</html>
